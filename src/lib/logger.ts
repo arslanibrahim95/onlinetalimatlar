@@ -7,7 +7,7 @@ export interface Logger {
   debug: (message: string, data?: unknown) => void;
 }
 
-class SimpleLogger implements Logger {
+class JsonLogger implements Logger {
   private context: string;
   private logLevel: LogLevel;
 
@@ -26,52 +26,52 @@ class SimpleLogger implements Logger {
     return levels[level] <= levels[this.logLevel];
   }
 
-  private formatMessage(level: LogLevel, message: string): string {
-    const timestamp = new Date().toISOString();
-    return `[${timestamp}] [${level.toUpperCase()}] ${this.context}: ${message}`;
+  private emit(level: LogLevel, message: string, data?: unknown) {
+    if (!this.shouldLog(level)) return;
+    const entry: Record<string, unknown> = {
+      timestamp: new Date().toISOString(),
+      level,
+      context: this.context,
+      message,
+    };
+    if (data !== undefined) {
+      entry.data = data;
+    }
+
+    const serialized = JSON.stringify(entry);
+
+    switch (level) {
+      case 'error':
+        console.error(serialized);
+        break;
+      case 'warn':
+        console.warn(serialized);
+        break;
+      case 'info':
+        console.info(serialized);
+        break;
+      default:
+        console.debug(serialized);
+    }
   }
 
   error(message: string, error?: unknown): void {
-    if (!this.shouldLog('error')) return;
-    
-    console.error(this.formatMessage('error', message));
-    if (error) {
-      if (error instanceof Error) {
-        console.error(`Error details: ${error.message}`);
-        if (process.env.NODE_ENV === 'development') {
-          console.error(error.stack);
-        }
-      } else {
-        console.error('Error details:', error);
-      }
-    }
+    const payload = error instanceof Error
+      ? { error: error.message, stack: process.env.NODE_ENV === 'development' ? error.stack : undefined }
+      : error;
+    this.emit('error', message, payload);
   }
 
   warn(message: string, data?: unknown): void {
-    if (!this.shouldLog('warn')) return;
-    
-    console.warn(this.formatMessage('warn', message));
-    if (data) {
-      console.warn('Additional data:', data);
-    }
+    this.emit('warn', message, data);
   }
 
   info(message: string, data?: unknown): void {
-    if (!this.shouldLog('info')) return;
-    
-    console.info(this.formatMessage('info', message));
-    if (data) {
-      console.info('Additional data:', data);
-    }
+    this.emit('info', message, data);
   }
 
   debug(message: string, data?: unknown): void {
-    if (!this.shouldLog('debug')) return;
-    
-    console.debug(this.formatMessage('debug', message));
-    if (data) {
-      console.debug('Additional data:', data);
-    }
+    this.emit('debug', message, data);
   }
 }
 
@@ -80,5 +80,5 @@ export function createLogger(context: string, logLevel?: LogLevel): Logger {
     (process.env.LOG_LEVEL as LogLevel) || 
     (process.env.NODE_ENV === 'development' ? 'debug' : 'info');
   
-  return new SimpleLogger(context, level);
+  return new JsonLogger(context, level);
 }

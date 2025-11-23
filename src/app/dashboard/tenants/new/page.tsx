@@ -9,10 +9,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Building2, Save, ArrowLeft, Shield } from 'lucide-react';
+import { useTenant } from '@/contexts/tenant-context';
 
 export default function NewTenantPage() {
   const router = useRouter();
   const { user, isSuperAdmin } = useUser();
+  const { setActiveTenant } = useTenant();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string>('');
   const [formData, setFormData] = useState({
@@ -75,7 +77,11 @@ export default function NewTenantPage() {
         throw new Error(errorData.error || 'Firma oluşturulamadı.');
       }
 
-      router.push('/dashboard/tenants');
+      const created = await response.json();
+      if (created?.tenant) {
+        setActiveTenant(created.tenant);
+      }
+      router.push('/dashboard');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Bir hata oluştu.');
     } finally {

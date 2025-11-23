@@ -1,0 +1,242 @@
+# 🚀 **A) Gemini CLI – *TRAЕ FORMATINDA TAM OTOMASYON GÖREV AKIŞI***
+
+Aşağıdaki bloklar **Gemini CLI – task collection** olarak direkt çalışır.
+
+Her görev bağımsız, idempotent, deterministik çalışacak şekilde tasarlandı.
+
+---
+
+## **TRAЕ TASK COLLECTION — “Talimat Platformu Full Stack Stabilizasyon & UI Modernizasyon”**
+
+```yaml
+tasks:
+  - id: env-health-check
+    name: "Ortam Sağlık Kontrolü"
+    description: "Node, npm, Next.js, Tailwind, Prisma, PostCSS versiyonlarını tarar ve uyumsuzlukları raporlar."
+    command: |
+      node -v
+      npm -v
+      npx prisma -v
+      npx tailwindcss --version || echo "Tailwind CLI not found"
+      cat package.json | grep -E "next|tailwind|postcss|autoprefixer"
+
+  - id: node-stabilize
+    name: "Node 20 Stabilizasyonu"
+    description: "Node 20’nin PATH üzerinde aktif olduğunu doğrular, gerekirse düzeltir."
+    command: |
+      export PATH="/opt/homebrew/opt/node@20/bin:$PATH"
+      node -v
+
+  - id: deps-clean-install
+    name: "Bağımlılıkların Temiz Kurulumu"
+    description: "Node 20 üzerinde tüm bağımlılıkları sıfırdan kurar."
+    command: |
+      rm -rf node_modules package-lock.json
+      npm install
+
+  - id: tailwind-v3-normalize
+    name: "Tailwind v3 PostCSS Normalize"
+    description: "Tailwind v4 kalıntılarını kaldırır, v3 config’i yeniden yazar."
+    edits:
+      - file: postcss.config.js
+        replace: |
+          module.exports = {
+            plugins: {
+              tailwindcss: {},
+              autoprefixer: {},
+            },
+          };
+
+  - id: tailwind-cli-test
+    name: "Tailwind CLI Build Test"
+    description: "globals.css üzerinden test.css çıktısı üretir."
+    command: |
+      npx tailwindcss -i ./src/app/globals.css -o test.css
+      ls -lh test.css
+
+  - id: turbopack-clean
+    name: "Turbopack Cache Temizliği"
+    description: "Next.js ve Turbopack cache klasörlerini temizler."
+    command: |
+      rm -rf .next
+      rm -rf node_modules/.cache || true
+
+  - id: next-dev-boot
+    name: "Dev Sunucu Başlatma"
+    description: "Next dev’i Node 20 ile başlatır."
+    command: |
+      export PATH="/opt/homebrew/opt/node@20/bin:$PATH"
+      npm run dev
+
+  - id: next-build-test
+    name: "Production Build Test"
+    description: "Uygulamanın prod build’ini alır, derleme hatalarını raporlar."
+    command: |
+      npm run build
+
+  - id: prisma-schema-check
+    name: "Prisma Schema Kontrol"
+    description: "Prisma schema'nın doğruluğunu ve generator çalışmasını test eder."
+    command: |
+      npx prisma format
+      npx prisma validate
+
+  - id: ui-full-scan
+    name: "UI Component Layout Scan"
+    description: "src altında tüm frontend component’larını analiz eder."
+    command: |
+      find src -type f \( -name '*.tsx' -o -name '*.ts' \) | wc -l
+      grep -R "className=" -n src/app
+
+  - id: ui-stabilize-css
+    name: "UI Tailwind Utility Stabilizasyonu"
+    description: "Tüm default HTML className kullanımını Tailwind ile normalize eder."
+    action: "scan-and-fix-ui-utility-classes"
+
+  - id: ui-refactor-shadcn
+    name: "shadcn/ui Refactor"
+    description: "Tüm bileşenlerde styling tutarsızlıklarını düzeltir."
+    action: "auto-format-ui-components"
+
+  - id: lint-test
+    name: "Kod Kalite Kontrol"
+    description: "Linting ve typecheck çalıştırır."
+    command: |
+      npm run lint || true
+      npm run typecheck || true
+
+  - id: full-automation
+    name: "Tam Otomasyon Pipeline"
+    description: "Tüm görevleri sırayla çalıştırır."
+    depends_on:
+      - env-health-check
+      - node-stabilize
+      - deps-clean-install
+      - tailwind-v3-normalize
+      - tailwind-cli-test
+      - turbopack-clean
+      - next-build-test
+      - prisma-schema-check
+      - ui-full-scan
+      - ui-stabilize-css
+      - ui-refactor-shadcn
+      - lint-test
+```
+
+---
+
+# 🚀 **B) UI GELİŞTİRME – *GEMINI CLI PLAYBOOK***
+
+Bu, Gemini’nin "UI otomasyonu" için **altın kurallar kitabı**dır.
+
+---
+
+## **🎨 1. UI Scan**
+
+```yaml
+gemini:
+  task: ui-deep-scan
+  action: "scan all UI files for layout issues, missing tailwind classes, unused css, invalid markup"
+```
+
+## **🎯 2. Layout Auto-Fix**
+
+```yaml
+gemini:
+  task: ui-layout-fix
+  action: "normalize spacing, padding, flex/grid structure according to shadcn/ui design system"
+```
+
+## **🎚 3. Tailwind Utility Optimization**
+
+```yaml
+gemini:
+  task: tailwind-optimize
+  action: "optimize tailwind class ordering, remove duplicates, apply prettier-compatible rules"
+```
+
+## **🟪 4. shadcn/ui Enforcement**
+
+```yaml
+gemini:
+  task: shadcn-enforce
+  action: "rewrite components using canonical shadcn/ui patterns"
+```
+
+## **🧪 5. Visual Diff**
+
+```yaml
+gemini:
+  task: ui-diff
+  action: "compare OLD vs NEW UI markup and generate a readable diff"
+```
+
+---
+
+# 🚀 **C) TÜM PROJENİN GEMINI İLE SÜRDÜRÜLEBİLİR HALE GETİRİLMESİ**
+
+Bu aşamada proje artık **“AI-driven development”** modeline geçiyor.
+
+Tam otomasyon için gereken 5 ana yetenek:
+
+---
+
+## **1. FS Tarama Otomasyonu**
+
+Gemini’ye sürekli proje taraması yaptıran görev:
+
+```yaml
+gemini:
+  cron: "on-change"
+  action: "scan src, prisma, public, config files"
+```
+
+---
+
+## **2. Kod Değişikliklerinin Oto-Onayı**
+
+Gemini önerir → kendisi uygular.
+
+```yaml
+gemini:
+  auto_apply: true
+```
+
+---
+
+## **3. UI/Backend Ayrımı İçin Kural Seti**
+
+Gemini’ye katmanlı yönlendirme:
+
+* `/src/app/*` → UI
+* `/src/server/*` → API
+* `/prisma/*` → DB
+* `/config/*` → runtime
+
+---
+
+## **4. Her Build Sonrası Otomatik Düzeltici**
+
+```yaml
+gemini:
+  post_build:
+    - run lint
+    - run prisma format
+    - auto-fix tailwind classes
+    - auto-generate missing types
+```
+
+---
+
+## **5. Full DevOps Pipeline**
+
+Gemini CLI artık:
+
+* lint → fix
+* test → fix
+* typecheck → fix
+* build → fix
+* UI → optimize
+* backend → validate
+
+hepsini otomatik gerçekleştirir.

@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import * as bcrypt from 'bcrypt';
+import type { AppRole } from '@/config/roles';
+import { ASSIGNABLE_ROLES } from '@/config/roles';
 
 // Get all users for the current tenant
 export async function GET(request: NextRequest) {
@@ -64,10 +66,10 @@ export async function POST(request: NextRequest) {
     try {
       const sessionData = JSON.parse(sessionCookie.value);
       const tenantId = sessionData.tenantId;
-      const currentUserRole = sessionData.role;
+      const currentUserRole = sessionData.role as AppRole;
 
-      // Only admins can create users
-      if (currentUserRole !== 'ADMIN') {
+      // Only tenant admins or super admins can create users
+      if (!['TENANT_ADMIN', 'SUPER_ADMIN'].includes(currentUserRole)) {
         return NextResponse.json(
           { message: 'Insufficient permissions' },
           { status: 403 }
@@ -98,13 +100,20 @@ export async function POST(request: NextRequest) {
       // Hash password
       const hashedPassword = await bcrypt.hash(password, 10);
 
-      // Create user
+      const normalizedRole: AppRole = (role as AppRole) || 'EMPLOYEE';
+      if (!ASSIGNABLE_ROLES.includes(normalizedRole)) {
+        return NextResponse.json(
+          { message: 'Invalid role selection' },
+          { status: 400 }
+        );
+      }
+
       const user = await prisma.user.create({
         data: {
           email,
           password: hashedPassword,
           name,
-          role: role || 'VIEWER',
+          role: normalizedRole,
           tenantId
         },
         select: {

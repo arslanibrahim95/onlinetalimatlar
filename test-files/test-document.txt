@@ -1,0 +1,9 @@
+Başlık: Test Talimat
+Açıklama: Bu bir test talimatıdır
+Kategori: Test
+Öncelik: Orta
+Son Tarih: 2024-12-31
+Sorumlu: Test Kullanıcı
+Durum: Taslak
+Etiketler: test, örnek
+Notlar: Bu bir test dosyasıdır

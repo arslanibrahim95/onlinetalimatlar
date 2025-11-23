@@ -10,12 +10,13 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Plus, User, Mail, Shield, Trash2, Edit } from 'lucide-react';
 import { useUser } from '@/contexts/user-context';
+import { ROLE_LABELS, ASSIGNABLE_ROLES, type AppRole } from '@/config/roles';
 
 interface User {
   id: string;
   email: string;
   name: string;
-  role: 'ADMIN' | 'VIEWER';
+  role: AppRole;
   createdAt: string;
   updatedAt: string;
 }
@@ -32,7 +33,7 @@ export default function UserManagementPage() {
     email: '',
     password: '',
     confirmPassword: '',
-    role: 'VIEWER' as 'ADMIN' | 'VIEWER'
+    role: 'EMPLOYEE' as AppRole
   });
 
   useEffect(() => {
@@ -85,7 +86,7 @@ export default function UserManagementPage() {
       if (response.ok) {
         const data = await response.json();
         setUsers(prev => [data.user, ...prev]);
-        setFormData({ name: '', email: '', password: '', confirmPassword: '', role: 'VIEWER' });
+        setFormData({ name: '', email: '', password: '', confirmPassword: '', role: 'EMPLOYEE' });
         setShowForm(false);
       } else {
         const error = await response.json();
@@ -208,11 +209,14 @@ export default function UserManagementPage() {
                 <select
                   id="role"
                   value={formData.role}
-                  onChange={(e) => setFormData(prev => ({ ...prev, role: e.target.value as 'ADMIN' | 'VIEWER' }))}
+                  onChange={(e) => setFormData(prev => ({ ...prev, role: e.target.value as AppRole }))}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value="VIEWER">Görüntüleyici</option>
-                  <option value="ADMIN">Yönetici</option>
+                  {ASSIGNABLE_ROLES.map((role) => (
+                    <option key={role} value={role}>
+                      {ROLE_LABELS[role]}
+                    </option>
+                  ))}
                 </select>
               </div>
             </CardContent>
@@ -245,8 +249,8 @@ export default function UserManagementPage() {
                     <p className="text-sm text-gray-600">{user.email}</p>
                   </div>
                 </div>
-                <Badge variant={user.role === 'ADMIN' ? 'default' : 'secondary'}>
-                  {user.role === 'ADMIN' ? 'Yönetici' : 'Görüntüleyici'}
+                <Badge variant="secondary">
+                  {ROLE_LABELS[user.role] ?? user.role}
                 </Badge>
               </div>
               
@@ -257,7 +261,7 @@ export default function UserManagementPage() {
                 </div>
                 <div className="flex items-center">
                   <Shield className="h-4 w-4 mr-2" />
-                  <span>{user.role === 'ADMIN' ? 'Yönetici' : 'Görüntüleyici'}</span>
+                  <span>{ROLE_LABELS[user.role] ?? user.role}</span>
                 </div>
               </div>
 

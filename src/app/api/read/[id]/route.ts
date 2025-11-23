@@ -1,37 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { createLogger } from '@/lib/logger';
+import { OztekSmsService } from '@/lib/otp/oztek-sms';
+import { OtpQueue } from '@/lib/otp/otp-queue';
 import crypto from 'crypto';
 
 const logger = createLogger('ReadAPI');
-
-// SMS gönderim fonksiyonu (OZTEK entegrasyonu için placeholder)
-async function sendSMS(phone: string, message: string): Promise<boolean> {
-  try {
-    // OZTEK SMS API entegrasyonu buraya gelecek
-    // Örnek API çağrısı:
-    /*
-    const response = await fetch('https://api.oztek.com.tr/sms', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${process.env.OZTEK_API_KEY}`
-      },
-      body: JSON.stringify({
-        to: phone,
-        message: message,
-        sender: process.env.OZTEK_SENDER
-      })
-    });
-    */
-    
-    logger.info(`SMS gönderildi: ${phone} - ${message}`);
-    return true;
-  } catch (error) {
-    logger.error('SMS gönderme hatası:', error);
-    return false;
-  }
-}
+const smsService = new OztekSmsService();
+const otpQueue = new OtpQueue({
+  concurrency: 5,
+  rateLimit: 10,
+  sender: (payload) => smsService.sendSingleMessage(payload.message, payload.numbers, payload.options),
+});
 
 export async function POST(
   request: NextRequest,
@@ -78,6 +58,17 @@ export async function POST(
     const userAgent = request.headers.get('user-agent') || 'unknown';
 
     // ReadLog kaydı oluştur (OTP doğrulanmadı olarak)
+    const updatedLabel = instruction.updatedAt ? new Date(instruction.updatedAt).toLocaleDateString('tr-TR') : new Date().toLocaleDateString('tr-TR');
+    const smsMessage = `Talimat Onayı: ${instruction.title} (${instruction.code}) - Tarih: ${updatedLabel}. Onay kodu: ${otpCode} (5 dk geçerli).`;
+    const smsResponse = await otpQueue.enqueue({ message: smsMessage, numbers: [formattedPhone] });
+
+    if (!smsResponse.success) {
+      return NextResponse.json(
+        { error: smsResponse.description || 'SMS gönderilemedi. Lütfen tekrar deneyiniz.' },
+        { status: 500 }
+      );
+    }
+
     const readLog = await prisma.readLog.create({
       data: {
         instructionId: id,
@@ -87,25 +78,12 @@ export async function POST(
         ipAddress: ipAddress.toString(),
         userAgent: userAgent,
         otpCode: hashedOtp,
-        otpVerified: false
+        otpVerified: false,
+        smsCode: smsResponse.code,
+        smsStatus: 'SENT',
+        smsStatusUpdated: new Date(),
       }
     });
-
-    // SMS gönder
-    const smsMessage = `${instruction.code} kodlu talimat için onay kodunuz: ${otpCode}. Bu kod 5 dakika geçerlidir.`;
-    const smsSent = await sendSMS(formattedPhone, smsMessage);
-
-    if (!smsSent) {
-      // SMS gönderilemediyse kaydı sil
-      await prisma.readLog.delete({
-        where: { id: readLog.id }
-      });
-      
-      return NextResponse.json(
-        { error: 'SMS gönderilemedi. Lütfen tekrar deneyiniz.' },
-        { status: 500 }
-      );
-    }
 
     // Başarılı yanıt
     return NextResponse.json({

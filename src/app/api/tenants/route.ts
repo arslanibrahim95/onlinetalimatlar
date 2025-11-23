@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma';
 
 export async function POST(request: NextRequest) {
   try {
+    await prisma.$connect();
     const body = await request.json();
     const { name, slug } = body;
 
@@ -41,18 +42,34 @@ export async function POST(request: NextRequest) {
     }
 
     // Create new tenant
-    const tenant = await prisma.tenant.create({
-      data: {
-        name: name.trim(),
-        slug: slug.toLowerCase(),
-      },
-    });
+    let tenant;
+    try {
+      tenant = await prisma.tenant.create({
+        data: {
+          name: name.trim(),
+          slug: slug.toLowerCase(),
+        },
+      });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      if (message.includes('Unique constraint') || message.includes('P2002')) {
+        return NextResponse.json(
+          { error: 'Bu slug ile firma zaten mevcut.' },
+          { status: 400 }
+        );
+      }
+      return NextResponse.json(
+        { error: 'Veritabanı hatası: ' + message },
+        { status: 500 }
+      );
+    }
 
     return NextResponse.json({ success: true, tenant });
   } catch (error) {
-    console.error('Tenant creation error:', error);
+    const message = error instanceof Error ? error.message : String(error);
+    console.error('Tenant creation error:', message);
     return NextResponse.json(
-      { error: 'Firma oluşturulurken bir hata oluştu.' },
+      { error: message || 'Firma oluşturulurken bir hata oluştu.' },
       { status: 500 }
     );
   }
@@ -60,6 +77,7 @@ export async function POST(request: NextRequest) {
 
 export async function GET() {
   try {
+    await prisma.$connect();
     const tenants = await prisma.tenant.findMany({
       orderBy: {
         createdAt: 'desc'
@@ -75,3 +93,5 @@ export async function GET() {
     );
   }
 }
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';

@@ -805,9 +805,9 @@ export default function BulkUploadPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Toplu Talimat Yükleme</h1>
+          <h1 className="text-3xl font-bold text-gray-900">Veri Yükleme Merkezi</h1>
           <p className="mt-2 text-gray-600">
-            Excel dosyası kullanarak birden fazla talimatı toplu olarak yükleyin
+            Excel veya diğer dosya formatlarını kullanarak sisteme toplu veri aktarın.
           </p>
         </div>
         <Button

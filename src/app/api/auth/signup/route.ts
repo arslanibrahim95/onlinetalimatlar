@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
         email,
         password: hashedPassword,
         name,
-        role: 'ADMIN', // First user is always admin
+        role: 'TENANT_ADMIN',
         tenantId: tenant.id
       },
       include: { tenant: true }

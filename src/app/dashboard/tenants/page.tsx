@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useUser } from "@/contexts/user-context";
+import { useTenant } from "@/contexts/tenant-context";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plus, Building2, Calendar, Users } from "lucide-react";
+import TenantCard from "@/components/tenants/TenantCard";
 
 interface Tenant {
   id: string;
@@ -18,6 +20,7 @@ export default function TenantsPage() {
   const { user, isSuperAdmin } = useUser();
   const [tenants, setTenants] = useState<Tenant[]>([]);
   const [loading, setLoading] = useState(true);
+  const { setActiveTenant } = useTenant();
 
   useEffect(() => {
     if (isSuperAdmin) {
@@ -97,40 +100,14 @@ export default function TenantsPage() {
       {/* Tenants Grid */}
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {tenants.map((tenant) => (
-          <Card key={tenant.id} className="hover:shadow-lg transition-shadow">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-lg font-semibold flex items-center space-x-2">
-                <Building2 className="h-5 w-5 text-blue-600" />
-                <span>{tenant.name}</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                <div className="flex items-center text-sm text-gray-600">
-                  <Calendar className="h-4 w-4 mr-2" />
-                  <span>Oluşturulma: {new Date(tenant.createdAt).toLocaleDateString('tr-TR')}</span>
-                </div>
-                <div className="flex items-center text-sm text-gray-600">
-                  <Users className="h-4 w-4 mr-2" />
-                  <span>Slug: {tenant.slug}</span>
-                </div>
-                <div className="pt-4 flex space-x-2">
-                  <Link 
-                    href={`/dashboard/tenants/${tenant.id}`} 
-                    className="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-8 rounded-md px-3"
-                  >
-                    Detaylar
-                  </Link>
-                  <Link 
-                    href={`/dashboard?tenant=${tenant.id}`} 
-                    className="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-8 rounded-md px-3"
-                  >
-                    Seç
-                  </Link>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <TenantCard
+            key={tenant.id}
+            id={tenant.id}
+            name={tenant.name}
+            slug={tenant.slug}
+            createdAt={tenant.createdAt}
+            onSelect={() => setActiveTenant(tenant)}
+          />
         ))}
       </div>
 

@@ -1,0 +1,6 @@
+Kod,Başlık,İçerik,Departman,Çalışan,Geçerlilik Tarihi,Öncelik
+TAL-001,Güvenlik Talimatı,Tüm personel acil çıkışları kullanmalıdır.,Üretim,Ahmet Yılmaz,2024-12-31,Yüksek
+TAL-002,Kalite Kontrol,Ürünlerin %100 kalite kontrolden geçmesi gerekmektedir.,Kalite Kontrol,Ayşe Kaya,2024-12-15,Orta
+TAL-003,Temizlik Prosedürü,Çalışma alanları her gün temizlenmelidir.,Tüm Departmanlar,Mehmet Öz,2024-12-31,Düşük
+TAL-004,Ekipman Bakımı,Makinaler aylık bakımdan geçirilmelidir.,Bakım,Ali Veli,2024-11-30,Yüksek
+TAL-005,İletişim Protokolü,Resmi iletişim yazılı olarak yapılmalıdır.,İnsan Kaynakları,Fatma Demir,2024-12-20,Orta

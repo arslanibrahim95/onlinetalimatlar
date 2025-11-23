@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 
 interface Tenant {
   id: string;
@@ -12,12 +12,15 @@ interface TenantContextType {
   activeTenant: Tenant | null;
   setActiveTenant: (tenant: Tenant | null) => void;
   clearActiveTenant: () => void;
+  availableTenants: Tenant[];
+  fetchAvailableTenants: () => Promise<void>;
 }
 
 const TenantContext = createContext<TenantContextType | undefined>(undefined);
 
 export function TenantProvider({ children }: { children: React.ReactNode }) {
   const [activeTenant, setActiveTenantState] = useState<Tenant | null>(null);
+  const [availableTenants, setAvailableTenants] = useState<Tenant[]>([]);
 
   useEffect(() => {
     // Load active tenant from sessionStorage on mount
@@ -31,6 +34,20 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
         console.error('Failed to parse stored tenant:', error);
         sessionStorage.removeItem('activeTenant');
       }
+    }
+  }, []);
+  
+  const fetchAvailableTenants = useCallback(async () => {
+    try {
+      const response = await fetch('/api/tenants');
+      if (!response.ok) {
+        throw new Error('Failed to fetch tenants');
+      }
+      const data = await response.json();
+      setAvailableTenants(data.tenants || data);
+    } catch (error) {
+      console.error(error);
+      setAvailableTenants([]);
     }
   }, []);
 
@@ -52,7 +69,9 @@ export function TenantProvider({ children }: { children: React.ReactNode }) {
     <TenantContext.Provider value={{
       activeTenant,
       setActiveTenant,
-      clearActiveTenant
+      clearActiveTenant,
+      availableTenants,
+      fetchAvailableTenants
     }}>
       {children}
     </TenantContext.Provider>

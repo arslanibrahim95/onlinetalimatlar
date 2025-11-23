@@ -54,7 +54,6 @@ export default function TenantSelector() {
   const handleTenantSelect = (tenant: Tenant) => {
     setActiveTenant(tenant);
     setIsOpen(false);
-    router.push('/dashboard');
   };
 
   const handleManageTenants = () => {
@@ -67,37 +66,27 @@ export default function TenantSelector() {
 
   if (loading) {
     return (
-      <Button variant="outline" disabled className="w-full md:w-56 justify-between bg-white">
+      <Button variant="outline" disabled className="w-full justify-between bg-card text-muted-foreground hover:bg-card">
         <div className="flex items-center space-x-2">
-          <Building2 className="h-4 w-4 animate-pulse" />
-          <span className="text-gray-500">Firmalar yükleniyor...</span>
+          <Building2 className="h-4 w-4 animate-pulse text-muted-foreground" />
+          <span>Firmalar yükleniyor...</span>
         </div>
-        <ChevronDown className="h-4 w-4" />
+        <ChevronDown className="h-4 w-4 text-muted-foreground" />
       </Button>
     );
   }
 
   if (tenants.length === 0) {
     return (
-      <Button variant="outline" onClick={handleNewTenant} className="w-full md:w-56 justify-between bg-white hover:bg-blue-50 border-dashed">
-        <div className="flex items-center space-x-2">
-          <Building2 className="h-4 w-4 text-blue-600" />
-          <span className="text-blue-600 font-medium">Firma Oluştur</span>
-        </div>
-        <Plus className="h-4 w-4 text-blue-600" />
-      </Button>
+      <div className="w-full justify-between bg-card border border-border rounded-md px-4 py-2 flex items-center space-x-2 text-muted-foreground">
+        <Building2 className="h-4 w-4" />
+        <span>Firma bulunamadı</span>
+      </div>
     );
   }
 
   if (tenants.length === 1 && !activeTenant) {
-    return (
-      <Button variant="outline" disabled className="w-full md:w-56 justify-between bg-white">
-        <div className="flex items-center space-x-2">
-          <Building2 className="h-4 w-4 text-gray-600" />
-          <span className="truncate">{tenants[0].name}</span>
-        </div>
-      </Button>
-    );
+    setActiveTenant(tenants[0]);
   }
 
   return (
@@ -105,48 +94,48 @@ export default function TenantSelector() {
       <DropdownMenuTrigger asChild>
         <Button 
           variant="outline" 
-          className="w-full md:w-56 justify-between bg-white hover:bg-gray-50 transition-all duration-200"
+          className="w-full justify-between bg-card hover:bg-accent hover:text-accent-foreground"
           aria-label="Firma seçin veya değiştirin"
         >
           <div className="flex items-center space-x-2">
-            <Building2 className="h-4 w-4 text-gray-600" />
-            <span className="truncate font-medium">
+            <Building2 className="h-4 w-4 text-muted-foreground" />
+            <span className="truncate font-medium text-foreground">
               {activeTenant ? activeTenant.name : 'Firma Seçin'}
             </span>
           </div>
-          <ChevronDown className={`h-4 w-4 text-gray-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+          <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64 max-h-80 overflow-y-auto">
-        <DropdownMenuLabel className="flex items-center justify-between">
+        <DropdownMenuLabel className="flex items-center justify-between text-foreground">
           <span>Firma Seçimi</span>
-          <span className="text-xs font-normal text-gray-500">{tenants.length} firma</span>
+          <span className="text-xs font-normal text-muted-foreground">{tenants.length} firma</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         {tenants.map((tenant) => (
           <DropdownMenuItem
             key={tenant.id}
             onClick={() => handleTenantSelect(tenant)}
-            className={`cursor-pointer ${activeTenant?.id === tenant.id ? 'bg-blue-50 text-blue-700' : ''}`}
+            className={`cursor-pointer ${activeTenant?.id === tenant.id ? 'bg-primary/10 text-primary' : ''}`}
           >
             <div className="flex items-center space-x-3 w-full">
-              <Building2 className={`h-4 w-4 ${activeTenant?.id === tenant.id ? 'text-blue-600' : 'text-gray-500'}`} />
+              <Building2 className={`h-4 w-4 ${activeTenant?.id === tenant.id ? 'text-primary' : 'text-muted-foreground'}`} />
               <div className="flex-1 min-w-0">
-                <div className="truncate font-medium">{tenant.name}</div>
-                <div className="text-xs text-gray-500 truncate">{tenant.slug}</div>
+                <div className="truncate font-medium text-foreground">{tenant.name}</div>
+                <div className="text-xs text-muted-foreground truncate">{tenant.slug}</div>
               </div>
               {activeTenant?.id === tenant.id && (
-                <div className="w-2 h-2 bg-blue-600 rounded-full flex-shrink-0" />
+                <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0" />
               )}
             </div>
           </DropdownMenuItem>
         ))}
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={handleNewTenant} className="cursor-pointer text-blue-600">
+        <DropdownMenuItem onClick={handleNewTenant} className="cursor-pointer text-primary">
           <Plus className="h-4 w-4 mr-2" />
           Yeni Firma Oluştur
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={handleManageTenants} className="cursor-pointer">
+        <DropdownMenuItem onClick={handleManageTenants} className="cursor-pointer text-foreground">
           <Settings className="h-4 w-4 mr-2" />
           Tüm Firmaları Yönet
         </DropdownMenuItem>

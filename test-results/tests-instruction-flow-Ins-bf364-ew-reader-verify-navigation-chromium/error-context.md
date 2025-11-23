@@ -1,0 +1,284 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - link "Talimat Platformu" [ref=e6] [cursor=pointer]:
+          - /url: /dashboard
+          - img [ref=e7]
+          - generic [ref=e10]: Talimat Platformu
+        - generic [ref=e12]:
+          - img [ref=e13]
+          - generic [ref=e17]: Firma bulunamadı
+        - navigation "Ana navigasyon" [ref=e18]:
+          - link "Dashboard" [ref=e19] [cursor=pointer]:
+            - /url: /dashboard
+            - img [ref=e20]
+            - generic [ref=e23]: Dashboard
+          - generic [ref=e24]:
+            - button "Talimatlar" [ref=e25] [cursor=pointer]:
+              - generic [ref=e26]:
+                - img [ref=e27]
+                - generic [ref=e30]: Talimatlar
+              - img [ref=e31]
+            - generic [ref=e33]:
+              - link "Liste" [ref=e34] [cursor=pointer]:
+                - /url: /dashboard/instructions
+                - generic [ref=e36]: Liste
+              - link "Yeni Talimat" [ref=e37] [cursor=pointer]:
+                - /url: /dashboard/instructions/new
+                - generic [ref=e39]: Yeni Talimat
+          - button "Toplu Yükleme" [ref=e41] [cursor=pointer]:
+            - generic [ref=e42]:
+              - img [ref=e43]
+              - generic [ref=e46]: Toplu Yükleme
+            - img [ref=e47]
+          - button "Okuma Kayıtları" [ref=e50] [cursor=pointer]:
+            - generic [ref=e51]:
+              - img [ref=e52]
+              - generic [ref=e54]: Okuma Kayıtları
+            - img [ref=e55]
+          - button "Çalışanlar" [ref=e58] [cursor=pointer]:
+            - generic [ref=e59]:
+              - img [ref=e60]
+              - generic [ref=e65]: Çalışanlar
+            - img [ref=e66]
+          - button "Departmanlar" [ref=e69] [cursor=pointer]:
+            - generic [ref=e70]:
+              - img [ref=e71]
+              - generic [ref=e74]: Departmanlar
+            - img [ref=e75]
+          - button "Kullanıcılar" [ref=e78] [cursor=pointer]:
+            - generic [ref=e79]:
+              - img [ref=e80]
+              - generic [ref=e84]: Kullanıcılar
+            - img [ref=e85]
+          - link "Ayarlar" [ref=e87] [cursor=pointer]:
+            - /url: /dashboard/settings
+            - img [ref=e88]
+            - generic [ref=e91]: Ayarlar
+        - generic [ref=e93]:
+          - generic [ref=e94]: © 2024 Talimat Platformu
+          - button "Çıkış yap" [ref=e95] [cursor=pointer]:
+            - img [ref=e96]
+    - generic [ref=e99]:
+      - banner [ref=e100]:
+        - generic [ref=e101]:
+          - heading "Yönetim Paneli" [level=1] [ref=e103]
+          - generic [ref=e106]:
+            - img [ref=e107]
+            - generic [ref=e110]: Developer
+            - generic [ref=e111]: Admin
+      - main [ref=e112]:
+        - main [ref=e113]:
+          - heading "Yeni Talimat Oluştur" [level=1] [ref=e116]
+          - generic [ref=e117]:
+            - generic [ref=e118]:
+              - generic [ref=e120]:
+                - generic [ref=e121]:
+                  - paragraph [ref=e122]: Durum
+                  - paragraph [ref=e123]: Kaydedilmemiş değişiklikler var
+                - button "Talimatı Kaydet" [ref=e124] [cursor=pointer]:
+                  - img [ref=e125]
+                  - text: Talimatı Kaydet
+              - generic [ref=e129]:
+                - generic [ref=e130]:
+                  - generic [ref=e131]: Talimat Kodu
+                  - 'textbox "Örn: ISG-TLM-001" [ref=e132]': AUTO-BA2E21
+                - generic [ref=e133]:
+                  - generic [ref=e134]: Başlık
+                  - textbox "Forklift Kullanım Talimatı" [ref=e135]: Playwright Talimatı
+                - generic [ref=e136]:
+                  - paragraph [ref=e137]: Hedef Departmanlar
+                  - generic [ref=e138]:
+                    - generic [ref=e139] [cursor=pointer]:
+                      - checkbox "Bakım" [ref=e140]
+                      - text: Bakım
+                    - generic [ref=e141] [cursor=pointer]:
+                      - checkbox "Kalite Kontrol" [ref=e142]
+                      - text: Kalite Kontrol
+                    - generic [ref=e143] [cursor=pointer]:
+                      - checkbox "Üretim" [ref=e144]
+                      - text: Üretim
+                    - generic [ref=e145] [cursor=pointer]:
+                      - checkbox "İnsan Kaynakları" [ref=e146]
+                      - text: İnsan Kaynakları
+              - generic [ref=e147]:
+                - generic [ref=e148]:
+                  - generic [ref=e149]:
+                    - paragraph [ref=e150]: Raw Content
+                    - paragraph [ref=e151]: Split-view düzenleyicide içerik düzenleyin.
+                  - button "Önizlemeyi Güncelle" [ref=e152] [cursor=pointer]:
+                    - img [ref=e153]
+                    - text: Önizlemeyi Güncelle
+                - textbox "Talimatın ham metnini buraya yazın..." [active] [ref=e158]: "GENEL BİLGİ BASAMAKLAR: 1. Adım 2. Adım"
+              - generic [ref=e159]:
+                - generic [ref=e160]:
+                  - paragraph [ref=e161]: Değişiklik Özeti
+                  - generic [ref=e162]: 3 blok
+                - generic [ref=e163]:
+                  - generic [ref=e164]: GENEL BİLGİ
+                  - generic [ref=e165]: "BASAMAKLAR:"
+                  - generic [ref=e166]: 1. Adım 2. Adım
+            - generic [ref=e167]:
+              - generic [ref=e168]:
+                - complementary [ref=e169]:
+                  - generic [ref=e170]:
+                    - paragraph [ref=e171]: İçindekiler
+                    - navigation [ref=e172]:
+                      - button "GENEL BİLGİ" [ref=e173] [cursor=pointer]:
+                        - img [ref=e175]
+                        - generic [ref=e177]: GENEL BİLGİ
+                - generic:
+                  - generic [ref=e178]:
+                    - generic [ref=e179]:
+                      - generic [ref=e180]:
+                        - generic [ref=e181]: AUTO-BA2E21
+                        - generic [ref=e182]: Bölüm 1/1
+                      - heading "Playwright Talimatı" [level=1] [ref=e183]
+                    - generic [ref=e185]:
+                      - button "Metni küçült" [ref=e186] [cursor=pointer]:
+                        - img [ref=e187]
+                      - button "Metni büyüt" [ref=e190] [cursor=pointer]:
+                        - img [ref=e191]
+                      - button "Tema değiştir" [ref=e194] [cursor=pointer]:
+                        - img [ref=e195]
+                  - main:
+                    - generic [ref=e198]:
+                      - article:
+                        - paragraph: "01"
+                        - heading "GENEL BİLGİ" [level=2]
+                        - generic:
+                          - paragraph: "BASAMAKLAR:"
+                          - list:
+                            - listitem: Adım
+                            - listitem: Adım
+                      - generic:
+                        - button "Önceki Bölüm" [disabled]:
+                          - img
+                          - text: Önceki Bölüm
+                        - button "Sonraki Bölüm" [disabled]:
+                          - text: Sonraki Bölüm
+                          - img
+                      - generic [ref=e199]:
+                        - heading "Tüm bölümleri tamamladınız" [level=3]
+                        - paragraph: Talimatı okuduğunuzu ve anladığınızı onaylayabilirsiniz.
+                        - button "Okudum ve Anladım" [ref=e200] [cursor=pointer]:
+                          - img [ref=e201]
+                          - text: Okudum ve Anladım
+                - complementary [ref=e203]:
+                  - generic [ref=e204]:
+                    - generic [ref=e205]:
+                      - heading "QR & Paylaş" [level=3] [ref=e207]
+                      - generic [ref=e208]:
+                        - generic [ref=e209]:
+                          - img "Talimat QR kodu" [ref=e210]
+                          - paragraph [ref=e211]: Mobil cihazlardan okutulduğunda bu talimatın okuma sayfasına yönlendirir.
+                        - button "Bağlantıyı Paylaş" [ref=e213] [cursor=pointer]:
+                          - img [ref=e214]
+                          - text: Bağlantıyı Paylaş
+                    - generic [ref=e220]:
+                      - heading "Durum" [level=3] [ref=e222]
+                      - generic [ref=e223]:
+                        - generic [ref=e225]:
+                          - generic [ref=e226]: Okuma İlerlemesi
+                          - generic [ref=e227]: 100%
+                        - generic [ref=e230]:
+                          - generic [ref=e231]:
+                            - generic [ref=e232]: Kod
+                            - generic [ref=e233]: AUTO-BA2E21
+                          - generic [ref=e234]:
+                            - generic [ref=e235]: Versiyon
+                            - generic [ref=e236]: "1.0"
+                    - generic [ref=e237]:
+                      - heading "Departmanlar" [level=3] [ref=e239]
+                      - paragraph [ref=e241]: Genel talimat
+              - paragraph [ref=e242]: Önizleme 22:51:39 tarihinde güncellendi.
+  - region "Notifications alt+T"
+  - generic:
+    - generic [ref=e245]:
+      - generic [ref=e246]:
+        - generic [ref=e247]:
+          - navigation [ref=e248]:
+            - button "previous" [disabled] [ref=e249]:
+              - img "previous" [ref=e250]
+            - generic [ref=e252]:
+              - generic [ref=e253]: 1/
+              - text: "1"
+            - button "next" [disabled] [ref=e254]:
+              - img "next" [ref=e255]
+          - img
+        - generic [ref=e257]:
+          - generic [ref=e258]:
+            - img [ref=e259]
+            - generic "Latest available version is detected (16.0.3)." [ref=e261]: Next.js 16.0.3
+            - generic [ref=e262]: Turbopack
+          - img
+      - dialog "Build Error" [ref=e264]:
+        - generic [ref=e267]:
+          - generic [ref=e268]:
+            - generic [ref=e269]:
+              - generic [ref=e271]: Build Error
+              - generic [ref=e272]:
+                - button "Copy Error Info" [ref=e273] [cursor=pointer]:
+                  - img [ref=e274]
+                - button "No related documentation found" [disabled] [ref=e276]:
+                  - img [ref=e277]
+                - link "Learn more about enabling Node.js inspector for server code with Chrome DevTools" [ref=e279] [cursor=pointer]:
+                  - /url: https://nextjs.org/docs/app/building-your-application/configuring/debugging#server-side-code
+                  - img [ref=e280]
+            - generic [ref=e289]: Export default doesn't exist in target module
+          - generic [ref=e291]:
+            - generic [ref=e293]:
+              - img [ref=e295]
+              - generic [ref=e299]: ./src/lib/file-parser.ts (2:1)
+              - button "Open in editor" [ref=e300] [cursor=pointer]:
+                - img [ref=e302]
+            - generic [ref=e305]:
+              - generic [ref=e306]: Export
+              - text: default
+              - generic [ref=e307]: doesn't exist in target module
+              - generic [ref=e308]: 1 |
+              - text: import
+              - generic [ref=e309]: mammoth
+              - text: from "mammoth"; >
+              - generic [ref=e310]: 2 |
+              - text: import
+              - generic [ref=e311]: pdfParse
+              - text: from "pdf-parse";
+              - generic [ref=e312]: "|"
+              - text: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              - generic [ref=e313]: 3 |
+              - generic [ref=e314]: 4 |
+              - text: import
+              - generic [ref=e315]: "{ parseInstructionSections"
+              - text: ","
+              - generic [ref=e316]: type
+              - text: InstructionSection
+              - generic [ref=e317]: "}"
+              - text: from "@/lib/instruction-parser";
+              - generic [ref=e318]: 5 |
+              - text: import
+              - generic [ref=e319]: "{ cleanText }"
+              - text: from "@/lib/text-utils";
+              - generic [ref=e320]: The export
+              - text: default
+              - generic [ref=e321]: was not found in module
+              - generic [ref=e322]: "[project]/node_modules/pdf-parse/dist/pdf-parse/esm/index.js [app-route] (ecmascript)"
+              - generic [ref=e323]: . Did you mean to import
+              - text: Rectangle
+              - generic [ref=e324]: "? All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist. Import trace: App Route: ./src/lib/file-parser.ts ./src/app/api/instructions/route.ts"
+        - generic [ref=e325]: "1"
+        - generic [ref=e326]: "2"
+    - generic [ref=e331] [cursor=pointer]:
+      - button "Open Next.js Dev Tools" [ref=e332]:
+        - img [ref=e333]
+      - button "Open issues overlay" [ref=e337]:
+        - generic [ref=e338]:
+          - generic [ref=e339]: "0"
+          - generic [ref=e340]: "1"
+        - generic [ref=e341]: Issue
+  - alert [ref=e342]
+```

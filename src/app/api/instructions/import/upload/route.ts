@@ -3,6 +3,8 @@ import { prisma } from '@/lib/prisma';
 import { getFileStorageService } from '@/lib/storage';
 import { FileAssetSourceType, ImportBatchStatus, ImportItemStatus } from '@prisma/client';
 import { createLogger } from '@/lib/logger';
+import { parseFile } from '@/lib/file-parser'; // Import parseFile
+import { InstructionSection } from '@/lib/instruction-parser'; // Import InstructionSection type
 
 const logger = createLogger('UploadAPI');
 
@@ -129,10 +131,11 @@ interface UploadedItem {
   mimeType: string;
   size: number;
   suggestedTitle: string;
+  rawContent: string;
+  sections: InstructionSection[];
   status: ImportItemStatus;
 }
 
-// ... inside POST function
     const storageService = getFileStorageService();
     const items: UploadedItem[] = [];
 
@@ -148,6 +151,14 @@ interface UploadedItem {
         const bytes = await file.arrayBuffer();
         const buffer = Buffer.from(bytes);
         logger.debug(`Buffer created, size: ${buffer.length}`);
+
+        // Parse file content
+        const fileParseResult = await parseFile({ buffer, mimeType: file.type });
+        logger.debug('File parsed successfully', { 
+          fileName: file.name, 
+          title: fileParseResult.metadata.title,
+          sectionsCount: fileParseResult.sectionsPreview.length 
+        });
 
         // Dosyayı storage'a kaydet
         logger.debug('Saving file to storage');
@@ -181,7 +192,10 @@ interface UploadedItem {
           data: {
             batchId: batch.id,
             fileAssetId: fileAsset.id,
-            status: ImportItemStatus.PENDING
+            status: ImportItemStatus.PENDING,
+            title: fileParseResult.metadata.title, // Use inferred title
+            rawContent: fileParseResult.rawContent, // Store raw content
+            sections: fileParseResult.sectionsPreview as any, // Store sections as JSON
           },
           include: {
             fileAsset: true
@@ -189,18 +203,14 @@ interface UploadedItem {
         });
         logger.debug('Import item created', { importItemId: importItem.id });
 
-        // Basit başlık tahmini (dosya adından)
-        const suggestedTitle = file.name
-          .replace(/\.[^/.]+$/, '') // Uzantıyı kaldır
-          .replace(/[-_]/g, ' ') // Tire ve alt çizgileri boşluk yap
-          .replace(/\b\w/g, l => l.toUpperCase()); // Baş harfleri büyük yap
-
         items.push({
           id: importItem.id,
           fileName: file.name,
           mimeType: file.type,
           size: file.size,
-          suggestedTitle,
+          suggestedTitle: fileParseResult.metadata.title || file.name, // Use inferred title or filename
+          rawContent: fileParseResult.rawContent,
+          sections: fileParseResult.sectionsPreview,
           status: importItem.status
         });
 

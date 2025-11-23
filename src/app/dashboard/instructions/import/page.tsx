@@ -317,21 +317,21 @@ export default function InstructionImportPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-background">
       <div className="max-w-6xl mx-auto p-6">
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-4xl font-bold text-slate-900">Talimat Toplu Yükleme</h1>
-              <p className="mt-2 text-slate-600 text-lg">
-                Word, PDF veya Excel formatındaki talimat dosyalarınızı toplu olarak yükleyin
+              <h1 className="text-4xl font-bold text-foreground">Toplu İçe Aktarma</h1>
+              <p className="mt-2 text-muted-foreground text-lg">
+                Word, PDF veya Excel formatındaki dosyalarınızı yükleyerek talimatları içeri aktarın
               </p>
             </div>
             <Button
               variant="outline"
               onClick={() => router.push('/dashboard/instructions')}
-              className="flex items-center space-x-2 border-slate-300 hover:bg-slate-100"
+              className="flex items-center space-x-2 border-border hover:bg-accent hover:text-accent-foreground"
             >
               <Eye className="h-4 w-4" />
               <span>Talimatları Görüntüle</span>
@@ -343,82 +343,82 @@ export default function InstructionImportPage() {
         <div className="mb-8">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
-              <div className={`flex items-center justify-center w-10 h-10 rounded-full ${
-                uploadStatus === 'idle' || uploadStatus === 'uploading' ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-600'
+              <div className={`flex items-center justify-center w-10 h-10 rounded-full transition-all duration-300 ${
+                uploadStatus === 'idle' || uploadStatus === 'uploading' ? 'bg-primary text-primary-foreground shadow-sm' : 'bg-muted text-muted-foreground'
               }`}>
                 <span className="font-semibold">1</span>
               </div>
               <div className="text-left">
-                <h3 className={`font-semibold ${
-                  uploadStatus === 'idle' || uploadStatus === 'uploading' ? 'text-blue-600' : 'text-slate-600'
+                <h3 className={`font-semibold transition-colors duration-300 ${
+                  uploadStatus === 'idle' || uploadStatus === 'uploading' ? 'text-primary' : 'text-muted-foreground'
                 }`}>Dosya Yükle</h3>
-                <p className="text-sm text-slate-500">Word, PDF veya Excel dosyaları</p>
+                <p className="text-sm text-muted-foreground">Word, PDF veya Excel dosyaları</p>
               </div>
             </div>
             
-            <div className="flex-1 h-px bg-slate-200 mx-6"></div>
+            <div className="flex-1 h-px bg-border mx-6"></div>
             
             <div className="flex items-center space-x-4">
-              <div className={`flex items-center justify-center w-10 h-10 rounded-full ${
-                uploadStatus === 'mapping' || uploadStatus === 'confirming' ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-600'
+              <div className={`flex items-center justify-center w-10 h-10 rounded-full transition-all duration-300 ${
+                uploadStatus === 'mapping' || uploadStatus === 'confirming' ? 'bg-primary text-primary-foreground shadow-sm' : 'bg-muted text-muted-foreground'
               }`}>
                 <span className="font-semibold">2</span>
               </div>
               <div className="text-left">
-                <h3 className={`font-semibold ${
-                  uploadStatus === 'mapping' || uploadStatus === 'confirming' ? 'text-blue-600' : 'text-slate-600'
+                <h3 className={`font-semibold transition-colors duration-300 ${
+                  uploadStatus === 'mapping' || uploadStatus === 'confirming' ? 'text-primary' : 'text-muted-foreground'
                 }`}>Ayarları Yap</h3>
-                <p className="text-sm text-slate-500">Departman ve detaylar</p>
+                <p className="text-sm text-muted-foreground">Departman ve detaylar</p>
               </div>
             </div>
             
-            <div className="flex-1 h-px bg-slate-200 mx-6"></div>
+            <div className="flex-1 h-px bg-border mx-6"></div>
             
             <div className="flex items-center space-x-4">
-              <div className={`flex items-center justify-center w-10 h-10 rounded-full ${
-                uploadStatus === 'success' ? 'bg-green-600 text-white' : 'bg-slate-200 text-slate-600'
+              <div className={`flex items-center justify-center w-10 h-10 rounded-full transition-all duration-300 ${
+                uploadStatus === 'success' ? 'bg-green-600 text-white shadow-sm' : 'bg-muted text-muted-foreground'
               }`}>
                 <span className="font-semibold">3</span>
               </div>
               <div className="text-left">
-                <h3 className={`font-semibold ${
-                  uploadStatus === 'success' ? 'text-green-600' : 'text-slate-600'
+                <h3 className={`font-semibold transition-colors duration-300 ${
+                  uploadStatus === 'success' ? 'text-green-600' : 'text-muted-foreground'
                 }`}>Onayla</h3>
-                <p className="text-sm text-slate-500">Talimatları oluştur</p>
+                <p className="text-sm text-muted-foreground">Talimatları oluştur</p>
               </div>
             </div>
           </div>
         </div>
 
         {error && (
-          <Alert variant="destructive" className="mb-6 border-red-200 bg-red-50">
-            <AlertCircle className="h-4 w-4" />
-            <AlertDescription className="text-red-800">{error}</AlertDescription>
+          <Alert variant="destructive" className="mb-6 border-destructive bg-destructive/10">
+            <AlertCircle className="h-4 w-4 text-destructive" />
+            <AlertDescription className="text-destructive">{error}</AlertDescription>
           </Alert>
         )}
 
       {uploadStatus === 'idle' && (
-        <Card className="border-slate-200 shadow-sm">
-          <CardHeader className="bg-white rounded-t-xl">
-            <CardTitle className="text-xl text-slate-900">Adım 1: Dosya Yükle</CardTitle>
-            <CardDescription className="text-slate-600">
+        <Card className="border-border shadow-sm">
+          <CardHeader className="bg-card rounded-t-xl">
+            <CardTitle className="text-xl text-foreground">Adım 1: Dosya Yükle</CardTitle>
+            <CardDescription className="text-muted-foreground">
               Word (.docx), PDF (.pdf) veya Excel (.xlsx, .xls) dosyalarınızı seçin veya sürükleyip bırakın
             </CardDescription>
           </CardHeader>
-          <CardContent className="bg-white rounded-b-xl">
+          <CardContent className="bg-card rounded-b-xl">
             <div 
-              className="border-2 border-dashed border-slate-300 rounded-xl p-12 text-center hover:border-blue-400 hover:bg-blue-50 transition-all duration-300 cursor-pointer group"
+              className="border-2 border-dashed border-border rounded-xl p-12 text-center hover:border-primary hover:bg-accent/50 transition-all duration-300 cursor-pointer group"
               onDrop={handleDrop}
               onDragOver={handleDragOver}
               onClick={() => fileInputRef.current?.click()}
             >
-              <Upload className="mx-auto h-16 w-16 text-slate-400 group-hover:text-blue-500 mb-6 transition-colors" />
+              <Upload className="mx-auto h-16 w-16 text-muted-foreground group-hover:text-primary mb-6 transition-colors" />
               <div className="space-y-3">
-                <p className="text-xl font-semibold text-slate-900 group-hover:text-blue-600">Talimat dosyalarınızı buraya sürükleyin</p>
-                <p className="text-base text-slate-500">
-                  veya <span className="text-blue-600 font-medium">tıklayarak seçin</span>
+                <p className="text-xl font-semibold text-foreground group-hover:text-primary">Talimat dosyalarınızı buraya sürükleyin</p>
+                <p className="text-base text-muted-foreground">
+                  veya <span className="text-primary font-medium">tıklayarak seçin</span>
                 </p>
-                <p className="text-sm text-slate-400 mt-4">
+                <p className="text-sm text-muted-foreground/70 mt-4">
                   Desteklenen formatlar: Word, PDF, Excel (maksimum 10MB)
                 </p>
               </div>
@@ -436,23 +436,23 @@ export default function InstructionImportPage() {
       )}
 
       {uploadStatus === 'uploading' && (
-        <Card className="border-slate-200 shadow-sm">
-          <CardHeader className="bg-white rounded-t-xl">
-            <CardTitle className="text-xl text-slate-900">Yükleniyor...</CardTitle>
-            <CardDescription className="text-slate-600">
+        <Card className="border-border shadow-sm">
+          <CardHeader className="bg-card rounded-t-xl">
+            <CardTitle className="text-xl text-foreground">Yükleniyor...</CardTitle>
+            <CardDescription className="text-muted-foreground">
               Dosyalar işleniyor, lütfen bekleyin
             </CardDescription>
           </CardHeader>
-          <CardContent className="bg-white rounded-b-xl">
+          <CardContent className="bg-card rounded-b-xl">
             <div className="space-y-6">
               <div className="relative">
-                <Progress value={progress} className="w-full h-3 bg-slate-200" />
+                <Progress value={progress} className="w-full h-3 bg-muted" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-sm font-medium text-slate-700">%{Math.round(progress)}</span>
+                  <span className="text-sm font-medium text-foreground">%{Math.round(progress)}</span>
                 </div>
               </div>
-              <div className="flex items-center justify-center space-x-2 text-slate-600">
-                <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600"></div>
+              <div className="flex items-center justify-center space-x-2 text-muted-foreground">
+                <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary"></div>
                 <span className="text-sm">Dosyalar analiz ediliyor...</span>
               </div>
             </div>
@@ -463,19 +463,19 @@ export default function InstructionImportPage() {
       {(uploadStatus === 'mapping' || uploadStatus === 'confirming') && batch && (
         <>
           {/* Step 2: Global Settings */}
-          <Card className="border-slate-200 shadow-sm mb-6">
-            <CardHeader className="bg-white rounded-t-xl border-b border-slate-100">
-              <CardTitle className="text-xl text-slate-900">Adım 2: Genel Ayarlar</CardTitle>
-              <CardDescription className="text-slate-600">
+          <Card className="border-border shadow-sm mb-6">
+            <CardHeader className="bg-card rounded-t-xl border-b border-border">
+              <CardTitle className="text-xl text-foreground">Adım 2: Genel Ayarlar</CardTitle>
+              <CardDescription className="text-muted-foreground">
                 Tüm talimatlar için varsayılan ayarları uygulayın
               </CardDescription>
             </CardHeader>
-            <CardContent className="bg-white rounded-b-xl">
+            <CardContent className="bg-card rounded-b-xl">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="space-y-2">
-                  <Label htmlFor="globalDepartment" className="text-slate-700 font-medium">Departman</Label>
+                  <Label htmlFor="globalDepartment" className="text-foreground font-medium">Departman</Label>
                   <Select value={globalDepartment} onValueChange={setGlobalDepartment}>
-                    <SelectTrigger id="globalDepartment" className="border-slate-300">
+                    <SelectTrigger id="globalDepartment" className="border-border">
                       <SelectValue placeholder="Departman seçin" />
                     </SelectTrigger>
                     <SelectContent>
@@ -488,17 +488,17 @@ export default function InstructionImportPage() {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="globalCategory" className="text-slate-700 font-medium">Kategori</Label>
+                  <Label htmlFor="globalCategory" className="text-foreground font-medium">Kategori</Label>
                   <Input
                     id="globalCategory"
                     value={globalCategory}
                     onChange={(e) => setGlobalCategory(e.target.value)}
                     placeholder="Kategori girin"
-                    className="border-slate-300"
+                    className="border-border"
                   />
                 </div>
                 <div className="flex items-end">
-                  <Button onClick={applyGlobalSettings} className="w-full bg-blue-600 hover:bg-blue-700">
+                  <Button onClick={applyGlobalSettings} className="w-full bg-primary hover:bg-primary/90">
                     <Settings className="h-4 w-4 mr-2" />
                     Tümüne Uygula
                   </Button>
@@ -508,12 +508,12 @@ export default function InstructionImportPage() {
           </Card>
 
           {/* Step 3: Instruction List */}
-          <Card className="border-slate-200 shadow-sm">
-            <CardHeader className="bg-white rounded-t-xl border-b border-slate-100">
+          <Card className="border-border shadow-sm">
+            <CardHeader className="bg-card rounded-t-xl border-b border-border">
               <div className="flex items-center justify-between">
                 <div>
-                  <CardTitle className="text-xl text-slate-900">Adım 3: Talimat Listesi ({importItems.length})</CardTitle>
-                  <CardDescription className="text-slate-600">
+                  <CardTitle className="text-xl text-foreground">Adım 3: Talimat Listesi ({importItems.length})</CardTitle>
+                  <CardDescription className="text-muted-foreground">
                     Her talimat için başlık ve detayları düzenleyin
                   </CardDescription>
                 </div>
@@ -521,30 +521,30 @@ export default function InstructionImportPage() {
                   variant="outline"
                   onClick={resetForm}
                   disabled={isLoading}
-                  className="border-slate-300 text-slate-700 hover:bg-slate-50"
+                  className="border-border text-foreground hover:bg-accent hover:text-accent-foreground"
                 >
                   <X className="h-4 w-4 mr-2" />
                   İptal
                 </Button>
               </div>
             </CardHeader>
-            <CardContent className="bg-white rounded-b-xl">
+            <CardContent className="bg-card rounded-b-xl">
               <div className="space-y-4 max-h-[60vh] overflow-y-auto">
                 {importItems.map((item) => (
-                  <div key={item.id} className="p-6 border border-slate-200 rounded-xl hover:border-slate-300 transition-colors">
+                  <div key={item.id} className="p-6 border border-border rounded-xl hover:border-primary/50 hover:shadow-sm transition-all duration-200">
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center space-x-4">
                         {getFileIcon(item.fileName)}
                         <div>
-                          <p className="font-semibold text-slate-900">{item.fileName}</p>
-                          <p className="text-sm text-slate-500">{formatFileSize(item.size)}</p>
+                          <p className="font-semibold text-foreground">{item.fileName}</p>
+                          <p className="text-sm text-muted-foreground">{formatFileSize(item.size)}</p>
                         </div>
                       </div>
                       <Button
                         variant="ghost"
                         size="sm"
                         onClick={() => removeItem(item.id)}
-                        className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                        className="text-destructive hover:text-destructive/90 hover:bg-destructive/10"
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -552,23 +552,23 @@ export default function InstructionImportPage() {
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label htmlFor={`title-${item.id}`} className="text-slate-700 font-medium">Talimat Başlığı *</Label>
+                        <Label htmlFor={`title-${item.id}`} className="text-foreground font-medium">Talimat Başlığı *</Label>
                         <Input
                           id={`title-${item.id}`}
                           value={item.title}
                           onChange={(e) => updateItem(item.id, 'title', e.target.value)}
                           placeholder={item.suggestedTitle || "Talimat başlığı girin"}
-                          className={!item.title?.trim() && !item.suggestedTitle ? 'border-red-500 focus:ring-red-500' : 'border-slate-300'}
+                          className={!item.title?.trim() && !item.suggestedTitle ? 'border-destructive focus:ring-destructive' : 'border-border'}
                         />
                       </div>
                       
                       <div className="space-y-2">
-                        <Label htmlFor={`department-${item.id}`} className="text-slate-700 font-medium">Departman</Label>
+                        <Label htmlFor={`department-${item.id}`} className="text-foreground font-medium">Departman</Label>
                         <Select 
                           value={item.departmentId || undefined} 
                           onValueChange={(value) => updateItem(item.id, 'departmentId', value)}
                         >
-                          <SelectTrigger id={`department-${item.id}`} className="border-slate-300">
+                          <SelectTrigger id={`department-${item.id}`} className="border-border">
                             <SelectValue placeholder="Departman seçin" />
                           </SelectTrigger>
                           <SelectContent>
@@ -582,24 +582,24 @@ export default function InstructionImportPage() {
                       </div>
                       
                       <div className="space-y-2">
-                        <Label htmlFor={`category-${item.id}`} className="text-slate-700 font-medium">Kategori</Label>
+                        <Label htmlFor={`category-${item.id}`} className="text-foreground font-medium">Kategori</Label>
                         <Input
                           id={`category-${item.id}`}
                           value={item.category || ''}
                           onChange={(e) => updateItem(item.id, 'category', e.target.value)}
                           placeholder="Kategori girin"
-                          className="border-slate-300"
+                          className="border-border"
                         />
                       </div>
                       
                       <div className="space-y-2">
-                        <Label htmlFor={`version-${item.id}`} className="text-slate-700 font-medium">Versiyon</Label>
+                        <Label htmlFor={`version-${item.id}`} className="text-foreground font-medium">Versiyon</Label>
                         <Input
                           id={`version-${item.id}`}
                           value={item.version || ''}
                           onChange={(e) => updateItem(item.id, 'version', e.target.value)}
                           placeholder="1.0"
-                          className="border-slate-300"
+                          className="border-border"
                         />
                       </div>
                     </div>
@@ -620,7 +620,7 @@ export default function InstructionImportPage() {
                   variant="outline"
                   onClick={resetForm}
                   disabled={isLoading}
-                  className="border-slate-300 text-slate-700 hover:bg-slate-50 px-6 py-3"
+                  className="border-border text-foreground hover:bg-accent hover:text-accent-foreground px-6 py-3"
                 >
                   <X className="h-4 w-4 mr-2" />
                   İptal

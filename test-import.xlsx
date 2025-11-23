@@ -1,0 +1,4 @@
+Kod,Başlık,İçerik,Departman,Çalışan,Geçerlilik Tarihi,Öncelik
+TAL-001,Güvenlik Talimatı,Tüm personel acil çıkışları kullanmalıdır,Üretim,Ahmet Yılmaz,2024-12-31,Yüksek
+TAL-002,Temizlik Talimatı,Çalışma alanları her gün temizlenmelidir,Ofis,Ayşe Kaya,2024-12-31,Orta
+TAL-003,Ekipman Kullanımı,Makineler sadece yetkili personel tarafından kullanılmalıdır,Üretim,Mehmet Demir,2024-12-31,Yüksek

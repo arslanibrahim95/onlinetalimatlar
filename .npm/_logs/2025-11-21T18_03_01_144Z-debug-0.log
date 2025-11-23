@@ -1,0 +1,17 @@
+0 verbose cli /usr/local/bin/node /usr/local/lib/node_modules/npm/bin/npm-cli.js
+1 info using npm@10.9.3
+2 info using node@v22.18.0
+3 silly config load:file:/usr/local/lib/node_modules/npm/npmrc
+4 silly config load:file:/Users/ibrahimarslan/Desktop/onlinetalimatlar/.npmrc
+5 silly config load:file:/usr/local/etc/npmrc
+6 verbose title npm exec vitest run src/tests/instruction-parser.test.ts
+7 verbose argv "exec" "--" "vitest" "run" "src/tests/instruction-parser.test.ts"
+8 verbose logfile logs-max:10 dir:/Users/ibrahimarslan/Desktop/onlinetalimatlar/.npm/_logs/2025-11-21T18_03_01_144Z-
+9 verbose logfile /Users/ibrahimarslan/Desktop/onlinetalimatlar/.npm/_logs/2025-11-21T18_03_01_144Z-debug-0.log
+10 silly logfile done cleaning log files
+11 verbose cwd /Users/ibrahimarslan/Desktop/onlinetalimatlar
+12 verbose os Darwin 25.1.0
+13 verbose node v22.18.0
+14 verbose npm  v10.9.3
+15 verbose exit 0
+16 info ok

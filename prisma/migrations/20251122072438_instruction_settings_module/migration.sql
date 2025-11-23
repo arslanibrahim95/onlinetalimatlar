@@ -1,0 +1,42 @@
+-- CreateTable
+CREATE TABLE "InstructionSettings" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "tenantId" TEXT NOT NULL,
+    "sectionMode" TEXT NOT NULL DEFAULT 'auto',
+    "splitByBullets" BOOLEAN NOT NULL DEFAULT true,
+    "splitByHeadings" BOOLEAN NOT NULL DEFAULT true,
+    "splitByParagraphLength" BOOLEAN NOT NULL DEFAULT true,
+    "paragraphMaxLength" INTEGER NOT NULL DEFAULT 600,
+    "sentenceSplitLength" INTEGER NOT NULL DEFAULT 200,
+    "riskItemSeparate" BOOLEAN NOT NULL DEFAULT true,
+    "aiSegmentationEnabled" BOOLEAN NOT NULL DEFAULT false,
+    "aiTitleEnabled" BOOLEAN NOT NULL DEFAULT true,
+    "titleMinWords" INTEGER NOT NULL DEFAULT 3,
+    "titleMaxWords" INTEGER NOT NULL DEFAULT 12,
+    "mandatoryPolicy" TEXT NOT NULL DEFAULT 'optional',
+    "mandatoryDepartments" JSONB NOT NULL,
+    "mandatoryPositions" JSONB NOT NULL,
+    "mandatoryDueInDays" INTEGER,
+    "recurrenceRule" TEXT,
+    "reminderSchedule" JSONB NOT NULL,
+    "acknowledgmentType" TEXT NOT NULL DEFAULT 'simple',
+    "otpEnabled" BOOLEAN NOT NULL DEFAULT false,
+    "signatureEnabled" BOOLEAN NOT NULL DEFAULT false,
+    "photoEvidenceEnabled" BOOLEAN NOT NULL DEFAULT false,
+    "versioningMode" TEXT NOT NULL DEFAULT 'auto',
+    "changelogEnabled" BOOLEAN NOT NULL DEFAULT true,
+    "qrBranding" JSONB NOT NULL,
+    "mobileReaderOptions" JSONB NOT NULL,
+    "allowGuestQrAccess" BOOLEAN NOT NULL DEFAULT false,
+    "archiveAfterDays" INTEGER,
+    "archiveRetentionDays" INTEGER,
+    "backupFrequency" TEXT NOT NULL DEFAULT 'weekly',
+    "backupTargets" JSONB NOT NULL,
+    "deletionGraceDays" INTEGER NOT NULL DEFAULT 30,
+    "updatedAt" DATETIME NOT NULL,
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "InstructionSettings_tenantId_fkey" FOREIGN KEY ("tenantId") REFERENCES "Tenant" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- CreateIndex
+CREATE UNIQUE INDEX "InstructionSettings_tenantId_key" ON "InstructionSettings"("tenantId");

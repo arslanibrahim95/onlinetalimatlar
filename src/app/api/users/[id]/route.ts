@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import type { AppRole } from '@/config/roles';
 
 export async function DELETE(
   request: NextRequest,
@@ -19,11 +20,11 @@ export async function DELETE(
     try {
       const sessionData = JSON.parse(sessionCookie.value);
       const tenantId = sessionData.tenantId;
-      const currentUserRole = sessionData.role;
+      const currentUserRole = sessionData.role as AppRole;
       const currentUserId = sessionData.userId;
 
       // Only admins can delete users
-      if (currentUserRole !== 'ADMIN') {
+      if (!['TENANT_ADMIN', 'SUPER_ADMIN'].includes(currentUserRole)) {
         return NextResponse.json(
           { message: 'Insufficient permissions' },
           { status: 403 }

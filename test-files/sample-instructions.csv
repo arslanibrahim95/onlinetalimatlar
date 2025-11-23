@@ -1,0 +1,17 @@
+Departman,Başlık,Açıklama,İçerik,Geçerlilik Tarihi,Etiketler
+İnsan Kaynakları,Personel Devam Takibi,Çalışanların devam durumunun nasıl takip edileceği,"Personel devam takibi için aşağıdaki adımlar izlenmelidir:
+
+1) Her sabah 09:00'da devamsızlık listesi kontrol edilir
+2) Devamsız personel için gerekli izin belgeleri talep edilir  
+3) Aylık devam raporları hazırlanır",2024-12-31,"insan-kaynaklari,devam-takibi"
+IT Departmanı,Veri Güvenliği,Şirket verilerinin güvenliği için alınacak önlemler,"Veri güvenliği için:
+• Güçlü şifreler kullanılmalı
+• Veri yedeklemeleri düzenli yapılmalı
+• Güvenlik duvarları aktif tutulmalı
+• Çalışanlar düzenli eğitim almalı",2024-12-31,"it,güvenlik,veri"
+Muhasebe,Fatura İşlemleri,Şirket fatura süreçlerinin yönetimi,"Fatura işlemleri aşağıdaki şekilde yürütülür:
+
+1. Gelen faturalar kontrol edilir
+2. Fatura bilgileri sisteme girilir
+3. Ödeme onayı alınır
+4. Ödemeler yapılır",2024-12-31,"muhasebe,fatura,ödeme"

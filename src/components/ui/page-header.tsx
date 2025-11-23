@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 interface Props {
   title: string;
@@ -9,15 +11,15 @@ interface Props {
 
 export default function PageHeader({ title, subtitle, ctaHref, ctaText }: Props) {
   return (
-    <div className="flex justify-between items-center mb-6">
+    <div className="flex justify-between items-start">
       <div>
-        <h1 className="text-2xl font-semibold text-gray-900">{title}</h1>
-        {subtitle && <p className="text-sm text-gray-500">{subtitle}</p>}
+        <h1 className="text-2xl font-bold text-foreground">{title}</h1>
+        {subtitle && <p className="text-sm text-muted-foreground mt-1">{subtitle}</p>}
       </div>
       {ctaHref && ctaText && (
         <Link
           href={ctaHref}
-          className="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700"
+          className={cn(buttonVariants({ variant: "default" }))}
         >
           {ctaText}
         </Link>

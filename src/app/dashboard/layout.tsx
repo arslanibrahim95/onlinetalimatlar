@@ -1,15 +1,16 @@
 'use client';
 
 import type { ReactNode } from "react";
-import AppShell from "@/components/layout/app-shell";
-import { TenantProvider } from "@/contexts/tenant-context";
+import AdminLayout from "@/components/layout/admin-layout";
 import { Toaster } from "sonner";
+import CommandPalette from "@/components/CommandPalette";
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   return (
-    <TenantProvider>
-      <AppShell>{children}</AppShell>
+    <>
+      <AdminLayout>{children}</AdminLayout>
       <Toaster />
-    </TenantProvider>
+      <CommandPalette />
+    </>
   );
 }
