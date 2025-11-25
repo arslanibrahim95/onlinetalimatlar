@@ -78,7 +78,14 @@ export async function parseFile(input: { buffer: Buffer; mimeType: string }): Pr
     return parsePdf(input.buffer);
   }
 
-  return parseDocx(input.buffer);
+  if (
+    mime.includes("vnd.openxmlformats-officedocument.wordprocessingml.document") ||
+    mime.includes("application/msword")
+  ) {
+    return parseDocx(input.buffer);
+  }
+
+  throw new Error("Unsupported file type");
 }
 
 function countWords(value: string): number {
